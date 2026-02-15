@@ -36,11 +36,7 @@ dist/
 frontend/dist/
 backend/__pycache__/
 
-# ---- pnpm ----
-pnpm-lock.yaml
-
 # ---- coverage / temp ----
 coverage/
 .tmp/
 .cache/
-
