@@ -1,0 +1,21 @@
+services:
+  backend:
+    image: python:3.12-slim
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+    command: bash -lc "pip install -r requirements.txt && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+
+  frontend:
+    image: node:20-bullseye-slim
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    command: bash -lc "npm ci --include=dev && npm run dev"
+    ports:
+      - "${DEV_FRONTEND_PORT:-5173}:5173"
+    depends_on:
+      - backend

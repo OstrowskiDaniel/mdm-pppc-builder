@@ -1,0 +1,28 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  github-release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Create source zip
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          ZIP="mdm-pppc-builder-${VERSION}.zip"
+          git archive --format=zip --output "$ZIP" "$GITHUB_SHA"
+          echo "ZIP=$ZIP" >> $GITHUB_ENV
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.ZIP }}
+          generate_release_notes: true
